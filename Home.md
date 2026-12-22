@@ -1,3 +1,5 @@
+**Projektanalysen** · Tiny Swarm World (unten) · [Cognitive Gateway – AGENTS.md und Skills](https://github.com/MatthiasBurger-Coder/ai-capabilities/wiki/Cognitive-Gateway-%E2%80%93-AGENTS.md-und-Skills)
+
 # Tiny Swarm World – Skills, AGENTS.md und plattformübergreifende Tests
 
 **Konzept vom 22. Dezember 2026** · [EPIC #597](https://github.com/MatthiasBurger-Coder/Tiny-Swarm-World/issues/597) · [Einstieg mit AC-01](https://github.com/MatthiasBurger-Coder/Tiny-Swarm-World/issues/598)

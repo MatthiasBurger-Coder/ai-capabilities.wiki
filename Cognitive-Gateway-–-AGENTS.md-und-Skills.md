@@ -8,6 +8,31 @@ Cognitive Gateway (CG) braucht einen klaren Einstieg für die **normale Entwickl
 
 Grundlage ist eine statische Prüfung der verlinkten Git-Stände und der offenen Issues. Die Empfehlungen beschreiben den Sollzustand. Installierte Clients, lokale Datenbank, Hooks, CI-Ergebnisse und Branch-Schutz wurden nicht live geprüft.
 
+### Ist-Analyse und Reifegrad
+
+**Gesamteinschätzung vom 22. Dezember 2026 · 6/10.** Die einzelnen Skills beschreiben Diagnose, Lösungsfindung und Prüfung bereits detailliert. Für gewöhnliche Entwicklungsaufgaben bleibt offen, wer den passenden Skill auswählt, welche Nachweise zur aktuellen Revision gehören und wer den nächsten Schritt freigibt.
+
+Die Werte sind eine qualitative Einschätzung der dokumentierten Entwicklungsprozesse. Sie messen weder die Produktreife noch die Erfolgsquote laufender Systeme. Für diese Analyse wurden keine Skills, CI-Jobs oder lokalen Datenbankprüfungen ausgeführt.
+
+| Bereich | Reifegrad | Maßgeblicher Befund |
+|---|---:|---|
+| Root Cause Analysis | 9/10 | Getrennte Hypothesenbildung und Gegenprüfung, begrenzte Untersuchung und definierte Übergaben |
+| Lösungsfindung | 8/10 | Die Reparaturentscheidung setzt eine bestätigte Ursache voraus. |
+| Three Amigos | 8/10 | Drei Perspektiven prüfen Anforderungen und Abnahme unabhängig. |
+| Hardening | 8/10 | Arbeitsklassen H1–H5, Zulassung und Stoppregeln sind beschrieben. |
+| GitHub Issue Management | 8/10 | Der Skill prüft native Eltern-Kind-Beziehungen. |
+| Teststeuerung | 7/10 | Die Testauswahl ist geregelt. Die Angaben zu PostgreSQL widersprechen sich. |
+| Agenten-Orchestrierung | 4/10 | Die Root-Datei verweist für gewöhnliche Aufgaben nicht ausdrücklich auf die gemeinsame Governance. |
+| Workflow-Automatisierung | 4/10 | Über den gesamten Weg vom Kriterium bis zur Worktree-Bereinigung fehlen verbindliche Übergaben. |
+| Five Amigos | 2/10 | Eine wesentliche Vertragsänderung löst lokal noch keine verbindliche erweiterte Prüfung aus. |
+| Automatisches Erfahrungslernen | 2/10 | Die Wiederverwendung einer validierten Erfahrung in einer zweiten realen Aufgabe ist hier nicht belegt. |
+
+**Prioritäten der Analyse**
+
+- **P0** – Den Einstieg für `DEVELOPMENT` festlegen, beide Governance-Dateien verbinden, Three und Five Amigos gezielt auswählen und CG bereits im Pilotbetrieb konsultieren.
+- **P1** – Anforderungen mit revisionsbezogenen Nachweisen verknüpfen, Git- und Worktree-Abschluss regeln und die Datenbankvoraussetzungen für einzelne Tests und vollständige Prüfläufe unterscheiden.
+- **P2** – Sprache und Aufbau der Skill-Beschreibungen bei der Dokumentationsprüfung vereinheitlichen.
+
 ## 2. Zuständigkeiten und Konflikte
 
 | Geprüfte Quelle | Befund | Änderung |
@@ -55,6 +80,18 @@ Pro Aufgabe den [Arbeitsnachweis](https://github.com/MatthiasBurger-Coder/ai-cap
 | [github-sub-issues](https://github.com/MatthiasBurger-Coder/Cognitive-Gateway/blob/ec8d6318477a20b74adfef9a46c43112d8c7b03f/.agents/skills/github-sub-issues/SKILL.md) | Bestehende Issues suchen, native Elternbeziehung herstellen und prüfen | Bei autorisierter Zerlegung die Übergabe aus [Agile Work Management](https://github.com/MatthiasBurger-Coder/ai-capabilities/blob/791182dfd3370782dfdc951f400b82728109266d/workflows/agile-work-management/WORKFLOW.md) verwenden. Reihenfolge und echte Blocker getrennt dokumentieren. |
 
 **Neue Skills:** Für den ersten Pilot reicht die Verknüpfung über Root-Datei und Projektprofil. Falls Pi und Codex für dieselbe Auswahl eigene Logik benötigen, einen gemeinsamen dünnen Einstieg wie `development-lifecycle` ergänzen. Fünf neue Rollendateien oder eine zweite RCA-Kette würden Regeln duplizieren.
+
+### Die fünf Rollen der Ursachenanalyse
+
+| Rolle | Aufgabe |
+|---|---|
+| `triage-scoper` | Soll- und Ist-Verhalten, Zeitfenster und Untersuchungsumfang bestimmen |
+| `evidence-collector` | Belege aus Code, Git, Laufzeit, Konfiguration und Abhängigkeiten sammeln |
+| `hypothesis-generator` | Konkurrierende Ursachen mit überprüfbaren Vorhersagen formulieren |
+| `adversarial-verifier` | Unabhängig nach Gegenbelegen suchen, ohne die Rangfolge des Generators zu kennen |
+| `report-synthesizer` | Bestätigte Befunde, Lücken und offene Prüfungen im Bericht zusammenführen |
+
+Die RCA erlaubt höchstens zwei Prüfrunden. Bleibt die Ursache unklar, endet der Lauf mit `inconclusive`. Die fünf Rollen untersuchen eine Ursache. Das Five-Amigos-Review bewertet dagegen wesentliche Änderungsentscheidungen.
 
 ## 5. Wann Three Amigos und wann Five Amigos?
 
@@ -111,12 +148,61 @@ Die TSW-Testmatrix für Windows und natives Linux gehört zum TSW-Produkt. Für 
 
 **Beispiel für die entscheidende Grenze:** Bei einer gewöhnlichen Entwicklungsaufgabe ist der beratende Abruf nicht erreichbar. Den Ausfall protokollieren, die bereits erlaubte Arbeit ohne CG-Unterstützung fortsetzen und keine erfolgreiche Assistenz behaupten. Bei einer expliziten `CG:`-Inspektion ohne gültigen Hook endet der Vorgang hingegen sofort. Fehlende Pflichtprüfungen bleiben in beiden Fällen offen.
 
+### Zielbild für die Aufgabensteuerung
+
+`ai-capabilities` definiert die gemeinsamen Entscheidungsregeln. Die CG-Governance wählt den Weg und die lokalen Skills setzen ihn um. GitHub hält Revisionen, Reviews und Liefernachweise fest. Die CG-Laufzeit stellt Kontext und validierte Erfahrungen bereit. Der folgende Ablauf beschreibt die geplante Integration.
+
+```mermaid
+flowchart TD
+    A["Auftrag in AGENTS.md einordnen"] --> B{"Welcher Modus gilt?"}
+    B -->|Explizite Inspektion| C["Aktuellen Hook prüfen"]
+    C --> D["Nur freigegebenen Befund liefern oder stoppen"]
+    B -->|Hardening| E["Ziel, Arbeitsklasse und Zulassung prüfen"]
+    E -->|Zugelassen| F["CG konsultieren oder Ausfall festhalten"]
+    B -->|Development| F
+    F --> G{"Welche Frage ist offen?"}
+    G -->|Begrenzt| H["Three Amigos"]
+    G -->|Wesentliche Änderung| I["Five Amigos"]
+    G -->|Fehlerursache| J["RCA"]
+    J -->|Bestätigt| K["Reparatur unabhängig bewerten"]
+    J -->|Ungeklärt| L["Lücken dokumentieren und Reparatur zurückstellen"]
+    H --> M["Freigabe und Umfang prüfen"]
+    I --> M
+    K --> M
+    M -->|Freigegeben| N["Branch und Worktree einrichten"]
+    N --> O["Umsetzen und aktuelle Revision prüfen"]
+    O -->|Fehler| P["Freigabe anhalten und Fehler eingrenzen"]
+    O -->|Nachweise vollständig| Q["PR und Review durchführen"]
+    Q --> R["Merge, Issue-Abschluss und Bereinigung einzeln prüfen"]
+    R --> S["Geeignete Ergebnisse erfassen und validieren"]
+    S --> T["Nutzen in der nächsten Aufgabe belegen"]
+```
+
 ## 8. Empfohlene Bearbeitungsreihenfolge
 
 1. **Governance-PR:** Root-Verweis, Modustrennung und versioniertes Projektprofil gemeinsam ändern. Die bisherige Inspektionsgrenze mit Positiv- und Negativfällen absichern.
 2. **Pilot parallel dazu:** #476 und #477 nutzen. Einen echten Fall mit Arbeitsnachweis beginnen, ohne auf den gesamten Ausbau von EPIC-15 zu warten.
 3. **Review und Nachweise:** Die fünf vorhandenen Skills an R1–R6 anbinden. Für jede Pflichtentscheidung Verantwortliche, Revision, Prüfergebnis und offene Einwände erfassen. Den PostgreSQL-Widerspruch korrigieren.
 4. **Übergabe und Lernen:** Git Delivery separat autorisieren. Den bestehenden EPIC-15-Pfad bis #486 nachweisen. Erst danach über zusätzliche Automatisierung entscheiden.
+
+### Umsetzung in EPIC-16
+
+Alle zehn Sub-Issues von [EPIC-16 #501](https://github.com/MatthiasBurger-Coder/Cognitive-Gateway/issues/501) waren zum Analysezeitpunkt offen. Die letzte Spalte nennt die direkten Voraussetzungen für den Start. Für die Abnahme gelten zusätzlich die unten beschriebenen Praxisnachweise.
+
+| Reihenfolge | Issue | Ergebnis | Voraussetzung |
+|---:|---|---|---|
+| 1 | [#502](https://github.com/MatthiasBurger-Coder/Cognitive-Gateway/issues/502) | Lifecycle-Version und CG-Projektregeln festlegen | Start |
+| 2 | [#503](https://github.com/MatthiasBurger-Coder/Cognitive-Gateway/issues/503) | Inspektion, Entwicklung und Hardening trennen | #502 |
+| 3 | [#504](https://github.com/MatthiasBurger-Coder/Cognitive-Gateway/issues/504) | Three und Five Amigos auswählen | #503 |
+| 4 | [#505](https://github.com/MatthiasBurger-Coder/Cognitive-Gateway/issues/505) | RCA und Reparaturentscheidung getrennt übergeben | #504 |
+| 5 | [#506](https://github.com/MatthiasBurger-Coder/Cognitive-Gateway/issues/506) | Anforderungen bis zur Abnahme verfolgen | #504 |
+| 6 | [#507](https://github.com/MatthiasBurger-Coder/Cognitive-Gateway/issues/507) | Verifikation, PostgreSQL und CI abgleichen | #506 |
+| 7 | [#508](https://github.com/MatthiasBurger-Coder/Cognitive-Gateway/issues/508) | Nachweise aus EPIC-15 referenzieren | #503, #506 |
+| 8 | [#509](https://github.com/MatthiasBurger-Coder/Cognitive-Gateway/issues/509) | Git-Auslieferung und native Issue-Verwaltung absichern | #506, #507 |
+| 9 | [#510](https://github.com/MatthiasBurger-Coder/Cognitive-Gateway/issues/510) | Dokumentation und Skill-Verweise prüfen | #505, #507, #508, #509 |
+| 10 | [#511](https://github.com/MatthiasBurger-Coder/Cognitive-Gateway/issues/511) | Workflow an realer CG-Arbeit abnehmen | #510 |
+
+**Parallel starten** lassen sich die Projektregeln [#502](https://github.com/MatthiasBurger-Coder/Cognitive-Gateway/issues/502), die Prüfung der Entwicklungsdatenbank [#476](https://github.com/MatthiasBurger-Coder/Cognitive-Gateway/issues/476) und der Pi-/Codex-Pilot [#477](https://github.com/MatthiasBurger-Coder/Cognitive-Gateway/issues/477). Die Einführung selbst liefert damit den ersten Anwendungsfall für CG. Für [#511](https://github.com/MatthiasBurger-Coder/Cognitive-Gateway/issues/511) zählen nachvollziehbare Pilotbelege aus [#477](https://github.com/MatthiasBurger-Coder/Cognitive-Gateway/issues/477) oder gleichwertige akzeptierte Nachweise aus [#486](https://github.com/MatthiasBurger-Coder/Cognitive-Gateway/issues/486). Die Abnahme des Lernens über zwei Aufgaben bleibt bei [EPIC-15](https://github.com/MatthiasBurger-Coder/Cognitive-Gateway/issues/475).
 
 ### Abnahmekriterien für die Einführung
 
